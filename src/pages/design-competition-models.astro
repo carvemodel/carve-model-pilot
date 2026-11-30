@@ -76,8 +76,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .cs-nav{display:flex;gap:0.5rem;}
 .cs-nav__btn{width:44px;height:44px;border-radius:50%;background:var(--cm-ink-800);border:1px solid var(--cm-border-strong);color:var(--cm-text-strong);font-size:1.15rem;line-height:1;cursor:pointer;transition:background var(--dur-2),color var(--dur-2);}
 .cs-nav__btn:hover{background:var(--cm-accent);color:var(--cm-accent-contrast);border-color:var(--cm-accent);}
-.cs-scroll{display:flex;gap:clamp(1.2rem,2.5vw,2rem);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-top:1.8rem;padding-bottom:1rem;scrollbar-width:thin;}
-.cs-card{flex:0 0 clamp(280px,32%,380px);scroll-snap-align:start;}
+.cs-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(280px,32%,380px);grid-template-rows:auto auto 1fr auto auto;column-gap:clamp(1.2rem,2.5vw,2rem);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-top:1.8rem;padding-bottom:1rem;scrollbar-width:thin;}
+.cs-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;scroll-snap-align:start;}
+.cs-card>.svc-all-btn{align-self:start;justify-self:start;}
 .cs-card__media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;}
 .cs-specs{margin:1rem 0 0;border-top:1px solid var(--cm-border);}
 .cs-specs div{display:flex;justify-content:space-between;gap:1rem;padding:0.5rem 0;border-bottom:1px solid var(--cm-border);font-size:0.9rem;}
@@ -265,7 +266,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <dl class="cs-specs">
         <div><dt>Scale</dt><dd>1:192</dd></div>
         <div><dt>Size</dt><dd>17.3 × 29 × 9.9 in</dd></div>
+        <div><dt>Material</dt><dd>ABS</dd></div>
+        <div><dt>Model type</dt><dd>Detailed Architectural Models</dd></div>
         <div><dt>Lighting</dt><dd>None</dd></div>
+        <div><dt>Delivery</dt><dd>One piece, no on-site assembly</dd></div>
       </dl>
       <a class="btn btn--ghost svc-all-btn" href="/blog/design-competition-models-built-to-accommodate-change">Read the case study <span class="arrow">→</span></a>
     </article>
