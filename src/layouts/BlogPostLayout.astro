@@ -79,7 +79,7 @@ const COVER_SIZES = '(max-width:960px) 92vw, 880px';
   ogType="article"
   ogTitle={title}
   ogDescription={description}
-  ogImage={coverImage ? `https://www.physical-model.com${coverImage}` : undefined}
+  ogImage={coverImage ? (/^https?:/.test(coverImage) ? coverImage : `https://www.physical-model.com${coverImage}`) : undefined}
   active="blog"
   robotsNoIndex={robotsNoIndex}
 >
@@ -90,7 +90,7 @@ const COVER_SIZES = '(max-width:960px) 92vw, 880px';
   "@id": `https://www.physical-model.com/blog/${slug}#article`,
   "headline": heading,
   "description": description,
-  "image": coverImage ? `https://www.physical-model.com${coverImage}` : "https://www.physical-model.com/assets/og-home.jpg",
+  "image": coverImage ? (/^https?:/.test(coverImage) ? coverImage : `https://www.physical-model.com${coverImage}`) : "https://www.physical-model.com/assets/og-home.jpg",
   "author": {
     "@type": "Organization",
     "@id": "https://www.physical-model.com/#organization",
