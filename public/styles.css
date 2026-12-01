@@ -191,6 +191,18 @@ p{margin:0;text-wrap:pretty;}
 .nav__social a:hover{color:var(--cm-text-strong);}
 .nav__social svg{width:18px;height:18px;}
 @media(max-width:1100px){.nav__social{display:none;}}
+/* Narrow desktop (just above the hamburger breakpoint): tighten spacing so the
+   links, social icons and both CTAs fit on one line without squeezing the logo. */
+.nav__brand{flex-shrink:0;}
+.nav__links a{white-space:nowrap;}
+@media(max-width:1360px){
+  .nav__links{gap:1.4rem;}
+  .nav__actions{gap:0.6rem;}
+}
+@media(max-width:1220px){
+  .nav__links{gap:1.05rem;}
+  .nav__social{display:none;}
+}
 @media(max-width:760px){.footer__top{grid-template-columns:1fr 1fr;gap:2rem;}.footer__brand{grid-column:1/-1;}}
 
 /* ---- Cards / surfaces ---- */

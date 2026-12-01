@@ -1,7 +1,7 @@
 ---
 interface Props {
   /** Which nav item is the current page, for aria-current="page" */
-  active?: 'services' | 'process' | 'works' | 'about' | 'blog' | 'faq' | 'contact';
+  active?: 'home' | 'services' | 'process' | 'works' | 'about' | 'blog' | 'faq' | 'contact';
 }
 const { active } = Astro.props;
 const cur = (name: string) => (active === name ? 'page' : undefined);
@@ -9,6 +9,7 @@ const cur = (name: string) => (active === name ? 'page' : undefined);
 <header class="site-header"><div class="container nav">
   <a class="nav__brand" href="/" aria-label="Carve Model home"><img src="/assets/logo-lockup.webp" alt="Carve Model" width="164" height="68" decoding="async"></a>
   <nav aria-label="Primary"><ul class="nav__links">
+    <li><a href="/" aria-current={cur('home')}>Home</a></li>
     <li class="nav__item--dropdown">
       <a href="/scale-model-services" aria-current={cur('services')} aria-haspopup="true">Services <span class="nav__caret" aria-hidden="true">▾</span></a>
       <div class="nav__dropdown">
@@ -37,6 +38,7 @@ const cur = (name: string) => (active === name ? 'page' : undefined);
   </div>
 </div>
 <div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a>
   <div class="mobile-menu__row">
     <a href="/scale-model-services">Services</a>
     <button type="button" class="mobile-menu__expand" aria-expanded="false" aria-controls="mobileServicesSub" data-mobile-expand aria-label="Toggle Services submenu"><span class="nav__caret" aria-hidden="true">▾</span></button>
