@@ -18,6 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 .page-hero h1{margin-top:1.4rem;}.page-hero p{margin-top:1.4rem;}
 .feat{display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(2rem,4vw,3.5rem);align-items:center;padding-top:1.6rem;padding-bottom:clamp(1.3rem,2vw,1.8rem);margin-top:1.6rem;}
 .feat-visual{position:relative;}
+.feat-visual .feat-ph{background:var(--cm-ink-850);border:1px solid var(--cm-border);}
 .feat-visual .feat-photo{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% center;}
 .feat-visual .corner{position:absolute;width:14px;height:14px;border:1px solid var(--cm-silver);opacity:0.5;z-index:3;}
 .feat-visual .corner.tl{top:-1px;left:-1px;border-right:0;border-bottom:0;}
@@ -150,9 +151,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <section class="section" style="padding-top:0;" data-journal-cat="case-studies"><div class="container">
   <span class="eyebrow">Case Studies</span>
-  <div class="posts">
-    <article class="post"><span class="meta">Case Study · Stakeholder &amp; Investor Presentations · December 1, 2026</span><h3>A Physical Model for Animal-Care Facility Expansion and Stakeholder Presentations</h3><p>How a physical architectural model gave investment discussions and stakeholder meetings a shared point of reference for a proposed second-phase expansion of an animal-care facility.</p><a class="read" href="/blog/animal-care-facility-expansion-stakeholder-model">Read the Case Study →</a></article>
-  </div>
+  <article class="feat">
+    <div class="feat-visual">
+      <span class="corner tl"></span><span class="corner br"></span>
+      <div class="feat-photo feat-ph" role="img" aria-label="Project photos coming soon"></div>
+      <span class="slot-label">Animal-Care Facility Expansion · Photos coming soon</span>
+    </div>
+    <div>
+      <span class="meta">Case Study · Stakeholder &amp; Investor Presentations · December 1, 2026</span>
+      <h2>A Physical Model for Animal-Care Facility Expansion and Stakeholder Presentations</h2>
+      <p>How a physical architectural model gave investment discussions and stakeholder meetings a shared point of reference for a proposed second-phase expansion of an animal-care facility.</p>
+      <a class="read" href="/blog/animal-care-facility-expansion-stakeholder-model">Read the Case Study →</a>
+    </div>
+  </article>
   <article class="feat">
     <div class="feat-visual">
       <span class="corner tl"></span><span class="corner br"></span>
