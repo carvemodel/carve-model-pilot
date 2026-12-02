@@ -1,14 +1,16 @@
 ---
 interface Props {
   /** Which nav item is the current page, for aria-current="page" */
-  active?: 'services' | 'process' | 'works' | 'about' | 'blog' | 'faq' | 'contact';
+  active?: 'home' | 'services' | 'process' | 'works' | 'about' | 'blog' | 'faq' | 'contact';
 }
 const { active } = Astro.props;
 const cur = (name: string) => (active === name ? 'page' : undefined);
+const studioCur = active === 'about' || active === 'process' ? 'page' : undefined;
 ---
 <header class="site-header"><div class="container nav">
-  <a class="nav__brand" href="/" aria-label="Carve Model home"><img src="/assets/logo-lockup.webp" alt="Carve Model" width="164" height="68" decoding="async"></a>
+  <span class="nav__brand"><img src="/assets/logo-lockup.webp" alt="Carve Model" width="164" height="68" decoding="async"></span>
   <nav aria-label="Primary"><ul class="nav__links">
+    <li><a href="/" aria-current={cur('home')}>Home</a></li>
     <li class="nav__item--dropdown">
       <a href="/scale-model-services" aria-current={cur('services')} aria-haspopup="true">Services <span class="nav__caret" aria-hidden="true">▾</span></a>
       <div class="nav__dropdown">
@@ -20,9 +22,16 @@ const cur = (name: string) => (active === name ? 'page' : undefined);
         </ul>
       </div>
     </li>
-    <li><a href="/model-making-process" aria-current={cur('process')}>Process</a></li>
     <li><a href="/works" aria-current={cur('works')}>Works</a></li>
-    <li><a href="/about-carve-model" aria-current={cur('about')}>About</a></li>
+    <li class="nav__item--dropdown">
+      <a href="/about-carve-model" aria-current={studioCur} aria-haspopup="true">Studio <span class="nav__caret" aria-hidden="true">▾</span></a>
+      <div class="nav__dropdown">
+        <ul>
+          <li><a href="/about-carve-model">About Carve Model</a></li>
+          <li><a href="/model-making-process">Our Process</a></li>
+        </ul>
+      </div>
+    </li>
     <li><a href="/blog" aria-current={cur('blog')}>Journal</a></li>
     <li><a href="/faq" aria-current={cur('faq')}>FAQ</a></li>
   </ul></nav>
@@ -37,6 +46,7 @@ const cur = (name: string) => (active === name ? 'page' : undefined);
   </div>
 </div>
 <div class="mobile-menu" id="mobileMenu">
+  <a href="/">Home</a>
   <div class="mobile-menu__row">
     <a href="/scale-model-services">Services</a>
     <button type="button" class="mobile-menu__expand" aria-expanded="false" aria-controls="mobileServicesSub" data-mobile-expand aria-label="Toggle Services submenu"><span class="nav__caret" aria-hidden="true">▾</span></button>
@@ -47,9 +57,15 @@ const cur = (name: string) => (active === name ? 'page' : undefined);
     <a class="mobile-menu__sub" href="/scale-model-services/film">Film &amp; Commercial Miniatures</a>
     <a class="mobile-menu__sub" href="/scale-model-services/art">Art Maquettes &amp; Prototypes</a>
   </div>
-  <a href="/model-making-process">Process</a>
   <a href="/works">Works</a>
-  <a href="/about-carve-model">About</a>
+  <div class="mobile-menu__row">
+    <a href="/about-carve-model">Studio</a>
+    <button type="button" class="mobile-menu__expand" aria-expanded="false" aria-controls="mobileStudioSub" data-mobile-expand aria-label="Toggle Studio submenu"><span class="nav__caret" aria-hidden="true">▾</span></button>
+  </div>
+  <div class="mobile-menu__subgroup" id="mobileStudioSub" hidden>
+    <a class="mobile-menu__sub" href="/about-carve-model">About Carve Model</a>
+    <a class="mobile-menu__sub" href="/model-making-process">Our Process</a>
+  </div>
   <a href="/blog">Journal</a>
   <a href="/faq">FAQ</a>
   <a href="/login">Studio Portal</a>
