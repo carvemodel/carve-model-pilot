@@ -90,6 +90,14 @@ const canonical = SITE + (canonicalPath === '/' ? '/' : canonicalPath);
   (function(){
     var PROD_HOSTS = ['physical-model.com', 'www.physical-model.com'];
     window.__CM_ANALYTICS_ENABLED__ = PROD_HOSTS.indexOf(window.location.hostname) !== -1;
+    // Owner opt-out: visit any page once with ?notrack=1 to stop GA4, Google Ads
+    // and the OpenAI pixel for this browser; ?notrack=0 turns tracking back on.
+    try {
+      var q = new URLSearchParams(window.location.search).get('notrack');
+      if (q === '1') localStorage.setItem('cm_notrack', '1');
+      if (q === '0') localStorage.removeItem('cm_notrack');
+      if (localStorage.getItem('cm_notrack') === '1') window.__CM_ANALYTICS_ENABLED__ = false;
+    } catch (e) {}
   })();
 </script>
 <!-- OpenAI Ads Measurement Pixel. Loaded only on the production domain so
